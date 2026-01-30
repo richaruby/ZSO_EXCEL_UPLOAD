@@ -1,0 +1,47 @@
+managed implementation in class zbp_i_so_data_boi unique;
+strict ( 2 );
+
+define behavior for ZI_SO_DATA_BOI //alias <alias_name>
+//persistent table zmm_pogrnmiro
+with unmanaged save
+lock master
+authorization master ( instance )
+etag master CreatedOn
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) FileId;
+
+  field ( readonly ) SalesOrder, EndUser;
+
+  //  field ( mandatory ) Lifnr, Quantity, Unit;
+
+  action ( features : instance ) CreateSo result [1] $self;
+  action ( features : instance ) CreateDelv result [1] $self;
+  action ( features : instance ) CreateInv result [1] $self;
+
+  //  determination fetchname on modify { field Lifnr; create; }
+
+  mapping for zso_excel_user
+    {
+      EndUser            = end_user;
+      FileId             = file_id;
+      FileStatus         = file_status;
+      Attachment         = attachment;
+      MimeType           = mimetype;
+      FileName           = filename;
+      SalesOrder         = so;
+      Delivery           = delv;
+      Invoice            = inv_no;
+      CreatedOn          = create_ondt;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}

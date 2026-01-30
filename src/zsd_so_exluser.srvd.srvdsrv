@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for SO excel user'
+define service ZSD_SO_EXLUSER {
+  expose ZC_SO_EXLUSER;
+  expose ZC_SO_EXLDATA;
+}

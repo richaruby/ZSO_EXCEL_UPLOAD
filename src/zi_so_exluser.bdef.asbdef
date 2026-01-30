@@ -1,0 +1,125 @@
+managed implementation in class zso_cl_bp_xl_user unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_SO_EXLUSER alias XLHead
+
+persistent table zso_excel_user
+lock master
+total etag LastChangedAt
+draft table zso_xl_user_dr
+early numbering
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) EndUser, FileId;
+
+  association _XLData { create; with draft; }
+
+  // Logic to read excel data into associated entity ZMAKS_I_XL_DATA
+  action uploadExcelData result [1] $self;
+
+  // Change File Status During Creation of new record
+  determination FillFileStatus on modify { field EndUser; }
+
+  // Change File Status When file is selected
+  determination FillSelectedStatus on modify { field Attachment; }
+
+  side effects
+  {
+    field Attachment affects field FileStatus;
+    action uploadExcelData affects $self, messages;
+  }
+
+  // Draft actions
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zso_excel_user
+    {
+      EndUser            = end_user;
+      FileId             = file_id;
+      FileStatus         = file_status;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      So                 = so;
+      Delv               = delv;
+      invoice            = inv_no;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZI_SO_EXLDATA alias XLData
+implementation in class zmaks_cl_bp_xl_data unique
+persistent table zso_excel_data
+draft table zso_xl_data_dr
+lock dependent by _XLUser
+authorization dependent by _XLUser
+{
+
+  update;
+  delete;
+
+  field ( readonly )
+  EndUser,
+  FileId,
+  LineNumber;
+  //  ,
+  //  PoItem,
+  //  GrQuantity,
+  //  UnitOfMeasure,
+  //  SiteId,
+  //  HeaderText;
+
+  field ( readonly, numbering : managed ) LineId;
+
+  association _XLUser { with draft; }
+
+  action processData result [1] $self;
+
+  mapping for zso_excel_data
+    {
+      EndUser      = end_user;
+      FileId       = file_id;
+      LineId       = line_id;
+      LineNumber   = line_no;
+      SoType       = so_type;
+      Vkorg        = vkorg;
+      Vtweg        = vtweg;
+      Spart        = spart;
+      Kunnr        = kunnr;
+      Bstkd        = bstkd;
+      Bstdk        = bstdk;
+      Currency     = currency;
+      ReqDelvDt    = req_delvdt;
+      ExchRt       = exch_rt;
+      Posnr        = posnr;
+      Matnr        = matnr;
+      Quantity     = qty;
+      Unit         = unit;
+      BasePrice    = base_price;
+      Plant        = plant;
+      Sloc         = sloc;
+      DelvPriority = delv_priority;
+      Inco1        = inco1;
+      IncoTrLoc    = inco_tr_loc;
+      IncoLoc1     = inco_loc1;
+      PymtTrm      = pymt_trm;
+      ShipPoint    = ship_point;
+      Batch        = batch;
+      CreatedBy    = created_by;
+      CreatedOn    = created_on;
+    }
+}

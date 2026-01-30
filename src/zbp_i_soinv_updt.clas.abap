@@ -1,0 +1,12 @@
+CLASS zbp_i_soinv_updt DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_soinv_updt.
+  CLASS-DATA mapped_sales_order TYPE RESPONSE FOR MAPPED I_SalesOrderTP.
+  CLASS-DATA mapped_delivery TYPE RESPONSE FOR MAPPED I_OutboundDeliveryTP.
+  CLASS-DATA mapped_invoice TYPE RESPONSE FOR MAPPED I_BillingDocumentTP.
+  CLASS-DATA gv_invno type vbeln .
+
+ENDCLASS.
+
+
+
+CLASS ZBP_I_SOINV_UPDT IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,13 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_SOINV_UPDT //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action CreateSO;
+  use action CreateDelv;
+  use action CreateInv;
+}

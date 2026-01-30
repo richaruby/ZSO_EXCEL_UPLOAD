@@ -1,0 +1,97 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'SO > Delivery > Invoice Automation',
+                typeNamePlural: 'SO > Delivery > Invoice Automation',
+                title: { type: #STANDARD, label: 'SO to INVOICE Automation', value: 'SalesOrder' } },
+                presentationVariant: [{ sortOrder: [{ by : 'SalesOrder', direction: #ASC }] }]}
+
+//annotate view ZC_SO_EXCEL_USER with
+annotate entity ZC_SO_DATA_BOI with
+{
+
+  @UI.facet: [{
+    id       : 'SOAutomation',
+    purpose  : #STANDARD,
+    type     : #IDENTIFICATION_REFERENCE,
+    label    : 'SO Processing',
+    position : 10
+  }]
+
+  /* ---------------- Keys ---------------- */
+
+  //  @UI.hidden: true
+  @UI: { lineItem:       [{ position: 10 }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }] }
+  EndUser;
+
+  //  @UI.hidden: true
+  @UI: { lineItem:       [{ position: 20 }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }] }
+  FileId;
+
+  /* ---------------- File Info ---------------- */
+
+  @UI: { lineItem:       [{ position: 30 }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }] }
+  FileStatus;
+
+  @UI: { lineItem:       [{ position: 40 }],
+         identification: [{ position: 40 }] }
+  FileName;
+
+  @UI: { lineItem:       [{ position: 50 }],
+         identification: [{ position: 50 }] }
+  MimeType;
+
+  /* ---------------- Document Numbers ---------------- */
+
+  @UI: {  lineItem:       [ { position: 60 },
+                            { type: #FOR_ACTION, dataAction: 'CreateSO', label: 'Create SO' } ],
+          identification: [ { position: 60 },
+                            { type: #FOR_ACTION, dataAction: 'CreateSO', label: 'Create SO' } ],
+          selectionField: [{ position: 60 }] }
+  SalesOrder;
+
+  @UI: {  lineItem:       [ { position: 70 },
+                            { type: #FOR_ACTION, dataAction: 'CreateDelivery', label: 'Create Delivery' } ],
+          identification: [ { position: 70 },
+                            { type: #FOR_ACTION, dataAction: 'CreateDelivery', label: 'Create Delivery' } ],
+          selectionField: [{ position: 70 }] }
+  Delivery;
+
+  @UI: {  lineItem:       [ { position: 80 },
+                            { type: #FOR_ACTION, dataAction: 'CreateInvoice', label: 'Create Invoice' } ],
+          identification: [ { position: 80 },
+                            { type: #FOR_ACTION, dataAction: 'CreateInvoice', label: 'Create Invoice' } ],
+          selectionField: [{ position: 80 }] }
+  Invoice;
+
+  /* ---------------- Dates ---------------- */
+
+  @UI: { lineItem:       [{ position: 90 }],
+         identification: [{ position: 90 }] }
+  CreatedOn;
+
+  /* ---------------- Audit Fields ---------------- */
+
+  @UI.hidden: true
+  LocalCreatedBy;
+
+  @UI.hidden: true
+  LocalCreatedAt;
+
+  @UI.hidden: true
+  LocalLastChangedBy;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+
+}

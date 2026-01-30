@@ -1,0 +1,54 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'SO > Delv > Invoice Automation',
+                typeNamePlural: 'SO > Delv > Invoice Automation',
+                title: { type: #STANDARD, label: 'SO to Invoice Automation', value: 'FileId' } },
+                presentationVariant: [{ sortOrder: [{ by : 'FileId', direction: #ASC }] }]}
+
+//annotate view ZC_POGRNMIRO with
+annotate entity ZC_SOINV_UPDT with
+{
+
+  @UI.facet: [{ id : 'POtoMRN',
+                purpose: #STANDARD,
+                type: #IDENTIFICATION_REFERENCE,
+                label: 'Create Sales Order',
+                position: 10 }]
+
+  @UI.hidden: true
+  FileId;
+
+  @UI: {  lineItem:       [ { position: 10 },
+                            { type: #FOR_ACTION, dataAction: 'CreateSO', label: 'Create So' } ],
+          identification: [ { position: 10 },
+                            { type: #FOR_ACTION, dataAction: 'CreateSO', label: 'Create So' } ],
+          selectionField: [{ position: 10 }]  }
+  So;
+
+  @UI: {  lineItem:       [ { position: 20 },
+                            { type: #FOR_ACTION, dataAction: 'CreateDelv', label: 'Delivery PGI' } ],
+          identification: [ { position: 20 },
+                            { type: #FOR_ACTION, dataAction: 'CreateDelv', label: 'Delivery PGI' } ],
+          selectionField: [{ position: 20 }] }
+  Delv;
+
+
+  @UI: {  lineItem:       [ { position: 30 },
+                            { type: #FOR_ACTION, dataAction: 'CreateInv', label: 'Invoice' } ],
+          identification: [ { position: 30 },
+                            { type: #FOR_ACTION, dataAction: 'CreateInv', label: 'Invoice' } ],
+          selectionField: [{ position: 30 }] }
+  Inv;
+
+
+  @UI: { lineItem:       [{ position: 40 }],
+         identification: [{ position: 40 }] }
+  CreatedBy;
+
+  @UI.hidden: true
+  @UI: { lineItem:       [{ position: 50 }],
+         identification: [{ position: 50 }] }
+  CreatedOn;
+
+}

@@ -1,0 +1,27 @@
+managed implementation in class zbp_i_soinv_updt unique;
+strict ( 2 );
+
+define behavior for ZI_SOINV_UPDT //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+etag master CreatedOn
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( numbering : managed, readonly ) FileId;
+
+  action ( features : instance ) CreateSO result [1] $self;
+  action ( features : instance ) CreateDelv result [1] $self;
+  action ( features : instance ) CreateInv result [1] $self;
+
+  mapping for zso_inv_db
+    {
+      FileId  = file_id;
+      So      = so;
+      Delv    = delv;
+      Inv     = inv;
+    }
+}

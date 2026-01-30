@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for SO INV UPDATE'
+define service ZSD_SOINV_UPDT {
+  expose ZC_SOINV_UPDT;
+}
